@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://batawiah.github.io/batawiah/sitemap.xml
+
+Sitemap: https://batawiah.github.io/sitemap.xml

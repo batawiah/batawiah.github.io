@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="334.8pt" viewBox="0 0 604.8 334.8" version="1.1" role="img" aria-labelledby="filtered-cfl-title filtered-cfl-description">
+ <title id="filtered-cfl-title">Filtering and the allowable time step</title><desc id="filtered-cfl-description">Published Table 1 values for the compact filtered RKDG method. As the filter coefficient d1 decreases from 1 to one third, the reported maximum CFL increases from 0.33 to 1.00. It remains 1.00 for the tabulated smaller coefficients. The result uses periodic unit-speed linear advection, a uniform mesh, piecewise linear DG elements, upwind fluxes, explicit midpoint time integration, and a Fourier spectral-radius criterion. Values retain the table's two-decimal precision.</desc><title>Filtering and the allowable time step</title>
+ <metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>Filtering and the allowable time step</dc:title>
+    <dc:description>An original plot of Table 1 in Atawiah and Sun (2026), DOI 10.1007/s10915-026-03437-y. Reported maximum CFL for the compact filtered RKDG method on periodic constant-speed linear advection with a uniform mesh, P1 elements, upwind fluxes, and explicit midpoint time integration. The spectral-radius threshold increases from 0.33 at d1=1 to 1.00 at d1=1/3. Table values are rounded to two decimal places. The joining line is a visual guide.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 334.8  L 604.8 334.8  L 604.8 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 63.504 252.774  L 581.8176 252.774  L 581.8176 40.176  L 63.504 40.176  z " style="fill: #ffffff" />
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1" />
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53606b" x="75.8448" y="270.892125" transform="rotate(-0 75.8448 270.892125)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2" />
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53606b" x="174.5712" y="270.892125" transform="rotate(-0 174.5712 270.892125)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3" />
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53606b" x="273.2976" y="270.892125" transform="rotate(-0 273.2976 270.892125)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4" />
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53606b" x="372.024" y="270.892125" transform="rotate(-0 372.024 270.892125)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5" />
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53606b" x="470.7504" y="270.892125" transform="rotate(-0 470.7504 270.892125)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6" />
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53606b" x="569.4768" y="270.892125" transform="rotate(-0 569.4768 270.892125)">1</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #25313c" x="322.6608" y="295.505875" transform="rotate(-0 322.6608 295.505875)">Filter coefficient d₁</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 63.504 252.774  L 581.8176 252.774  " clip-path="url(#p1f1750d4e1)" style="fill: none; stroke: #e9ecee; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_8" />
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #53606b" x="54.504" y="257.333062" transform="rotate(-0 54.504 257.333062)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 63.504 206.151632  L 581.8176 206.151632  " clip-path="url(#p1f1750d4e1)" style="fill: none; stroke: #e9ecee; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_10" />
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #53606b" x="54.504" y="210.710694" transform="rotate(-0 54.504 210.710694)">0.25</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 63.504 159.529263  L 581.8176 159.529263  " clip-path="url(#p1f1750d4e1)" style="fill: none; stroke: #e9ecee; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_12" />
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #53606b" x="54.504" y="164.088326" transform="rotate(-0 54.504 164.088326)">0.50</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 63.504 112.906895  L 581.8176 112.906895  " clip-path="url(#p1f1750d4e1)" style="fill: none; stroke: #e9ecee; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_14" />
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #53606b" x="54.504" y="117.465957" transform="rotate(-0 54.504 117.465957)">0.75</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 63.504 66.284526  L 581.8176 66.284526  " clip-path="url(#p1f1750d4e1)" style="fill: none; stroke: #e9ecee; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_16" />
+     <g id="text_12">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #53606b" x="54.504" y="70.843589" transform="rotate(-0 54.504 70.843589)">1.00</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #25313c" x="11.289625" y="146.475" transform="rotate(-90 11.289625 146.475)">Reported maximum CFL</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 63.504 252.774  L 581.8176 252.774  " style="fill: none; stroke: #c6ccd0; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="line2d_17">
+    <path d="M 75.8448 66.284526  L 125.208 66.284526  L 174.5712 66.284526  L 223.9344 66.284526  L 240.3888 66.284526  L 273.2976 97.987737  L 322.6608 129.690947  L 372.024 150.204789  L 421.3872 165.123947  L 470.7504 176.313316  L 520.1136 183.772895  L 569.4768 191.232474  " clip-path="url(#p1f1750d4e1)" style="fill: none; stroke: #981e32; stroke-width: 1.9; stroke-linecap: square" />
+    <defs>
+     <path id="m2a4ccef4a8" d="M 0 2.3  C 0.609967 2.3 1.195034 2.057657 1.626346 1.626346  C 2.057657 1.195034 2.3 0.609967 2.3 0  C 2.3 -0.609967 2.057657 -1.195034 1.626346 -1.626346  C 1.195034 -2.057657 0.609967 -2.3 0 -2.3  C -0.609967 -2.3 -1.195034 -2.057657 -1.626346 -1.626346  C -2.057657 -1.195034 -2.3 -0.609967 -2.3 0  C -2.3 0.609967 -2.057657 1.195034 -1.626346 1.626346  C -1.195034 2.057657 -0.609967 2.3 0 2.3  z " style="stroke: #981e32; stroke-width: 1.5" />
+    </defs>
+    <g clip-path="url(#p1f1750d4e1)">
+     <use xlink:href="#m2a4ccef4a8" x="75.8448" y="66.284526" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="125.208" y="66.284526" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="174.5712" y="66.284526" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="223.9344" y="66.284526" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="240.3888" y="66.284526" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="273.2976" y="97.987737" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="322.6608" y="129.690947" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="372.024" y="150.204789" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="421.3872" y="165.123947" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="470.7504" y="176.313316" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="520.1136" y="183.772895" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+     <use xlink:href="#m2a4ccef4a8" x="569.4768" y="191.232474" style="fill: #ffffff; stroke: #981e32; stroke-width: 1.5" />
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 290.531579 55.163684  Q 268.387531 60.074869 246.243484 64.986054  " style="fill: none; stroke: #b97d89; stroke-width: 0.9; stroke-linecap: round" />
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7b1e30" x="283.17024" y="49.968566" transform="rotate(-0 283.17024 49.968566)">1.00 at d₁ = 1/3</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 508.205731 161.827938  Q 536.1356 175.231733 564.06547 188.635528  " style="fill: none; stroke: #8d979f; stroke-width: 0.9; stroke-linecap: round" />
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #25313c" transform="translate(524.79402 140.240493)">0.33</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #25313c" transform="translate(395.28877 155.335118)">Unfiltered compact scheme</text>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 500; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #616c75" x="63.504" y="26.164406" transform="rotate(-0 63.504 26.164406)">COMPACT FILTERED RKDG</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #616c75" x="63.504" y="314.344125" transform="rotate(-0 63.504 314.344125)">Smaller d₁ means stronger slope filtering.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1f1750d4e1">
+   <rect x="63.504" y="40.176" width="518.3136" height="212.598" />
+  </clipPath>
+ </defs>
+</svg>

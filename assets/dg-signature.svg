@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 66" role="img" aria-labelledby="title description">
+  <title id="title">A piecewise-polynomial spatial approximation</title>
+  <desc id="description">An illustrative cellwise L2 projection of sin(2 pi x + pi/7) onto linear polynomials on four uniform cells of [0,1]. Crimson line segments are separate on each cell and may have different traces at interfaces. This diagram is not a numerical research result.</desc>
+  <rect width="300" height="66" fill="#fff"/>
+  <path d="M1.500,5 V61" stroke="#d9dde1" stroke-width="0.8"/>
+  <path d="M75.750,5 V61" stroke="#d9dde1" stroke-width="0.8"/>
+  <path d="M150.000,5 V61" stroke="#d9dde1" stroke-width="0.8"/>
+  <path d="M224.250,5 V61" stroke="#d9dde1" stroke-width="0.8"/>
+  <path d="M298.500,5 V61" stroke="#d9dde1" stroke-width="0.8"/>
+  <path d="M1.500,19.315 L75.750,8.307" fill="none" stroke="#981e32" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M75.750,10.556 L150.000,42.015" fill="none" stroke="#981e32" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M150.000,46.685 L224.250,57.693" fill="none" stroke="#981e32" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M224.250,55.444 L298.500,23.985" fill="none" stroke="#981e32" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,enumitem,xcolor,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{981E32}
+\definecolor{ink}{HTML}{292C30}
+\definecolor{muted}{HTML}{565C63}
+\color{ink}
+\hypersetup{pdftitle={Introduction to the Definite Integral: Sample Calculus I Activity},pdfauthor={Benjamin Atawiah},pdfsubject={Public teaching sample: rectangle estimates, limits, and signed area}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=5pt,topsep=3pt}
+\newcommand{\sectiontitle}[1]{\vspace{5pt}{\large\bfseries\color{accent}#1}\par\vspace{2pt}}
+\newcommand{\topruleline}{\vspace{4pt}{\color{accent}\hrule height 0.8pt}\vspace{9pt}}
+\newcommand{\blank}[1][1.2in]{\rule{#1}{0.35pt}}
+\newcommand{\samplefooter}[1]{\vfill{\footnotesize\color{muted}Benjamin Atawiah\hfill #1}}
+\newcommand{\parabolaaxes}{%
+  \draw[->,ink!75] (-.12,0)--(2.35,0) node[right] {$x$};
+  \draw[->,ink!75] (0,-.17)--(0,4.65) node[above] {$y$};
+  \foreach \x/\label in {.5/{0.5},1/{1},1.5/{1.5},2/{2}}
+    \draw[ink!65] (\x,.07)--(\x,-.07) node[below=3pt,font=\small] {$\label$};
+  \foreach \y in {1,2,3,4}
+    \draw[ink!65] (.035,\y)--(-.035,\y) node[left=2pt,font=\small] {$\y$};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \draw[accent,very thick,domain=0:2.08,samples=80] plot (\x,{\x*\x});
+  \node[accent,anchor=west,font=\small] at (.45,4.25) {$f(x)=x^2$};
+}
+\begin{document}
+{\small\color{accent}\bfseries CALCULUS I}\par
+{\LARGE\bfseries Introduction to the definite integral}\par
+{\large Sample activity \enspace|\enspace Benjamin Atawiah}\par
+\topruleline
+
+\textbf{Goal.} Connect rectangle estimates with a limit, use simple geometry to evaluate an integral, and distinguish signed accumulation from geometric area.
+
+\sectiontitle{1. Estimate a curved region}
+How can we estimate the area under $f(x)=x^2$ on $[0,2]$? Divide the interval into four equal pieces. The width of each rectangle is
+\[
+  \Delta x=\frac{2-0}{4}=\blank[.8in].
+\]
+\begin{minipage}{.485\textwidth}
+\centering
+\textbf{Left endpoints}\par\vspace{4pt}
+\begin{tikzpicture}[x=1.10in,y=.40in,>=stealth]
+  \foreach \a/\b/\h in {0/.5/0,.5/1/.25,1/1.5/1,1.5/2/2.25}
+    \draw[ink!55,fill=ink!13] (\a,0) rectangle (\b,\h);
+  \parabolaaxes
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.485\textwidth}
+\centering
+\textbf{Right endpoints}\par\vspace{4pt}
+\begin{tikzpicture}[x=1.10in,y=.40in,>=stealth]
+  \foreach \a/\b/\h in {0/.5/.25,.5/1/1,1/1.5/2.25,1.5/2/4}
+    \draw[ink!55,fill=ink!13] (\a,0) rectangle (\b,\h);
+  \parabolaaxes
+\end{tikzpicture}
+\end{minipage}
+
+Complete the endpoint heights. Then multiply each sum of heights by $\Delta x$.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{Interval} & \textbf{Left endpoint} & \textbf{Left height} & \textbf{Right endpoint} & \textbf{Right height}\\
+\midrule
+$[0,0.5]$ & $0$ & \blank[.58in] & $0.5$ & \blank[.58in]\\
+$[0.5,1]$ & $0.5$ & \blank[.58in] & $1$ & \blank[.58in]\\
+$[1,1.5]$ & $1$ & \blank[.58in] & $1.5$ & \blank[.58in]\\
+$[1.5,2]$ & $1.5$ & \blank[.58in] & $2$ & \blank[.58in]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+L_4=\Delta x\,[\text{sum of left heights}]=\blank
+\qquad
+R_4=\Delta x\,[\text{sum of right heights}]=\blank
+\]
+
+\textbf{Discuss.} Why does the first left rectangle contribute zero? Which estimate is below the exact area, and which is above it? Explain using the graph.\par
+\blank[\textwidth]\par\vspace{4pt}
+\blank[\textwidth]
+
+\samplefooter{Sample activity \enspace|\enspace Rectangle estimates}
+\newpage
+{\small\color{accent}\bfseries CALCULUS I}\par
+{\LARGE\bfseries From estimates to an integral}\par
+\topruleline
+
+\sectiontitle{2. Let the rectangles become thinner}
+For a continuous function $f$ on $[a,b]$, divide the interval into $n$ equal pieces, with width $\Delta x=(b-a)/n$. Choose a point $x_i^*$ in each piece. The \emph{definite integral} is
+\[
+\boxed{\displaystyle \int_a^b f(x)\,dx
+   =\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i^*)\,\Delta x.}
+\]
+The integral measures signed accumulation: regions above the horizontal axis contribute positively; regions below contribute negatively. When $f\geq0$, it equals the area under the curve.
+
+\textbf{Connect.} Write the integral represented by the region on the first page: \blank[1.8in].
+What do you expect to happen to the left and right estimates as $n$ increases?\par
+\blank[\textwidth]
+
+\sectiontitle{3. Try a decreasing function}
+\begin{minipage}[t]{.60\textwidth}
+\vspace{0pt}
+For $f(x)=4-x$ on $[0,2]$, use two equal pieces.
+\[
+\Delta x=\blank[.65in],\quad
+L_2=\blank[.8in],\quad R_2=\blank[.8in].
+\]
+Which estimate is too large? Why?\par
+\blank[\linewidth]\par
+Now split the region into a rectangle and a triangle. Use their areas to evaluate
+\[
+\int_0^2(4-x)\,dx=\blank[1.25in].
+\]
+Check that the exact value lies between your estimates.
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\textwidth}
+\vspace{2pt}\centering
+\begin{tikzpicture}[x=.77in,y=.33in,>=stealth]
+  \fill[ink!10] (0,0)--(0,4)--(2,2)--(2,0)--cycle;
+  \draw[dashed,ink!55] (0,2)--(2,2);
+  \draw[->,ink!75] (-.1,0)--(2.35,0) node[right] {$x$};
+  \draw[->,ink!75] (0,-.1)--(0,4.6) node[above] {$y$};
+  \draw[accent,very thick] (0,4)--(2,2);
+  \draw[ink!50] (2,0)--(2,2);
+  \foreach \x in {1,2} \draw (\x,.07)--(\x,-.07) node[below=2pt,font=\small] {$\x$};
+  \foreach \y in {2,4} \draw (.035,\y)--(-.035,\y) node[left=2pt,font=\small] {$\y$};
+  \node[below left,font=\small] at (0,0) {$0$};
+\end{tikzpicture}
+\end{minipage}
+
+\sectiontitle{4. Separate signed area from geometric area}
+For $f(x)=-2$ on $[1,4]$, complete both statements.
+\[
+\int_1^4 -2\,dx=\blank[1in],
+\qquad \text{geometric area}=\blank[1in].
+\]
+Explain why the signs differ.\par
+\blank[\textwidth]\par\vspace{4pt}
+\blank[\textwidth]
+
+\textbf{Exit question.} A right-endpoint estimate always exceeds the integral. Is this true? Use one of the functions in this activity to justify your answer.\par
+\blank[\textwidth]
+
+\vfill
+{\footnotesize\color{muted}Adapted for public sharing from Benjamin Atawiah's definite-integral sample lesson and student practice materials.}
+\end{document}

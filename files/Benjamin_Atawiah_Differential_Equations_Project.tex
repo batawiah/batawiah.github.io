@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{981E32}
+\definecolor{ink}{HTML}{292C30}
+\definecolor{muted}{HTML}{565C63}
+\color{ink}
+\hypersetup{pdftitle={Differential Equations: MATLAB Project and Sample Rubric},pdfauthor={Benjamin Atawiah},pdfsubject={Public teaching sample: analytical solutions, direction fields, and forced vibrations}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=6pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\sectiontitle}[1]{\vspace{7pt}{\large\bfseries\color{accent}#1}\par\vspace{2pt}}
+\newcommand{\topruleline}{\vspace{4pt}{\color{accent}\hrule height 0.8pt}\vspace{12pt}}
+\newcommand{\samplefooter}[1]{\vfill{\footnotesize\color{muted}Benjamin Atawiah\hfill #1}}
+\begin{document}
+{\small\color{accent}\bfseries APPLIED DIFFERENTIAL EQUATIONS I}\par
+{\LARGE\bfseries MATLAB project}\par
+{\large Analytical solutions, direction fields, and forced vibrations}\par
+Benjamin Atawiah
+\topruleline
+
+\textbf{About this sample.} This public adaptation of MATH 238 MATLAB Project 2 makes the computational tasks self-contained. The accompanying rubric is a sample assessment design.
+
+\textbf{Learning objectives.} Connect explicit solutions with direction fields, distinguish transient behavior from steady oscillations, and explain how analytical and numerical evidence support a conclusion.
+
+\textbf{Report.} Work individually or in a group of up to three. Submit one typed report with all contributors named. Organize it by task, show the requested mathematics, and include readable MATLAB plots and explanations. Use descriptive axis labels, legends, and captions.
+
+\sectiontitle{Part A. Solutions and a direction field}
+Consider
+\[
+  \frac{dy}{dx}=2x+y.
+\]
+\begin{enumerate}
+\item Find the explicit solution through $(0,-2)$. Show your solution method and the steps used to impose the initial condition.
+\item Find the explicit solutions through $(-1,3)$ and $(-2,0)$. You may reuse a general formula obtained in the first task. Check that each expression satisfies its initial condition.
+\item Use MATLAB to draw a direction field and all three solution curves on the same axes. Choose a viewing window that contains the three initial points and shows their different behavior.
+\item Describe the behavior of each solution as $x\to+\infty$ and as $x\to-\infty$. Use the explicit expressions to support your interpretation of the plotted curves.
+\end{enumerate}
+
+\textbf{Computational guidance.} On a grid created with \texttt{meshgrid}, the slope is $2X+Y$. The vectors $(1,2X+Y)$ can be normalized and displayed using \texttt{quiver}. Overlay the three explicit solution curves and mark the initial points. A finite plotting window alone does not establish a limit.
+
+\samplefooter{Teaching sample \enspace|\enspace Project, part A}
+\newpage
+{\small\color{accent}\bfseries APPLIED DIFFERENTIAL EQUATIONS I}\par
+{\LARGE\bfseries Forced vibrations}\par
+\topruleline
+
+\sectiontitle{Part B. Forcing frequency and steady response}
+A damped mass--spring system is modeled by
+\[
+  m x''(t)+b x'(t)+k x(t)=\cos(\gamma t),
+  \qquad x(0)=1,\quad x'(0)=0,
+\]
+with $m=1$, $b=1/5$, and $k=1/5$. The constants use a consistent system of units, and $\gamma$ is the angular forcing frequency.
+
+For this assignment, the \emph{resonance frequency} means the forcing frequency at which the steady displacement response has greatest amplitude. The steady-response amplitude for unit forcing is
+\[
+  A(\gamma)=\frac{1}{\sqrt{(k-m\gamma^2)^2+b^2\gamma^2}}.
+\]
+\begin{enumerate}
+\item Explain the meaning of resonance for this damped system. Use the amplitude formula to find the positive frequency at which $A(\gamma)$ is largest. Show the calculation.
+\item Use MATLAB's \texttt{ode45} to compute and plot the displacement for
+\[
+  \gamma=0.2,\quad 0.42,\quad 0.6,\quad 0.8.
+\]
+Select a time interval long enough to distinguish the initial transient from the settled oscillations. Explain how you decided which part of the response was suitable for estimating the steady amplitude.
+\item Estimate the steady amplitude at each of the four frequencies. One possible estimate is half the peak-to-peak range over several settled cycles. Report the values in a table and compare them with $A(\gamma)$.
+\item Plot $A(\gamma)$ over a frequency range containing the four specified values and the maximum. Identify the peak and compare it with your analytical resonance calculation. Explain any apparent difference due to plotting resolution or amplitude estimation.
+\end{enumerate}
+
+\textbf{Computational guidance.} Use $z_1=x$ and $z_2=x'$ to obtain the system
+\[
+  z_1'=z_2,\qquad
+  z_2'=\frac{\cos(\gamma t)-b z_2-k z_1}{m},
+  \qquad z(0)=\begin{bmatrix}1\\0\end{bmatrix}.
+\]
+A separate run is needed for each forcing frequency. State the time interval and any solver options you change. Your explanation should distinguish a transient peak from the amplitude of the steady response.
+
+\textbf{Before submitting.} Check that each question has a mathematical or written response, each graph is readable, and your conclusions refer to specific calculations or plotted behavior.
+
+\samplefooter{Teaching sample \enspace|\enspace Project, part B}
+\newpage
+{\small\color{accent}\bfseries APPLIED DIFFERENTIAL EQUATIONS I}\par
+{\LARGE\bfseries Sample assessment rubric}\par
+{\large MATLAB project \enspace|\enspace 100 points}\par
+\topruleline
+
+This proposed rubric accompanies the public adaptation. It is an assessment-design sample that separates mathematical reasoning, computational evidence, and interpretation.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.48in}Y>{\raggedleft\arraybackslash}p{.45in}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Evidence for full credit} & \textbf{Points}\\
+\midrule
+Part A: explicit solutions & A valid solution method; correct use of the three initial conditions; explicit expressions and appropriate checks. & 25\\
+Part A: graphs and limits & An identifiable direction field and three labeled curves; correct behavior in both directions, supported by the expressions rather than the plot alone. & 20\\
+Part B: resonance & A clear definition of the response being maximized; a valid calculation using damping and the stated parameters; a justified maximum. & 15\\
+Part B: numerical responses & Correct implementation of the initial-value problem; four readable response plots; a defensible choice of the settled portion of each response. & 15\\
+Part B: amplitude comparison & Reasonable steady-amplitude estimates; comparison with the amplitude formula; a frequency-response plot and an explanation of agreement or discrepancies. & 15\\
+Report and communication & A complete, organized report with contributors named, readable equations and figures, and explanations that connect evidence to conclusions. & 10\\
+\midrule
+\textbf{Total} & & \textbf{100}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\sectiontitle{Using the rubric}
+\begin{itemize}
+\item Award credit for a valid method and interpretation even when a local algebra or numerical error affects a later value. Avoid deducting repeatedly for the same error.
+\item Assess whether plots provide evidence for the stated claim. A graph should have a purpose beyond being included in the report.
+\item Accept equivalent correct analytical methods and clear alternative plot layouts. Numerical estimates should use precision justified by the computation.
+\item Give feedback that identifies one mathematical strength and one specific next step, such as checking an initial condition or separating transient and steady behavior.
+\end{itemize}
+
+{\small\color{muted}\textbf{Source and adaptation.} Based on the supplied \emph{Math 238 MATLAB Project 2}. The public version retains its two mathematical settings and initial conditions, supplies the amplitude formula and first-order system, and replaces references to course-only starter files with general MATLAB guidance.}
+
+\samplefooter{Teaching sample \enspace|\enspace Proposed assessment design}
+\end{document}

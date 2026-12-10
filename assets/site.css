@@ -406,3 +406,74 @@ strong { font-weight: 600; }
   h2, h3, h4 { break-after: avoid; }
   tr, blockquote, .education-list li, .contact-box, .service-list li { break-inside: avoid; }
 }
+
+/* Compact front page: detail lives on the linked pages. */
+@media screen {
+  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main { flex: 1; min-width: 0; }
+  .site-header { background: #fff; }
+  .site-nav { gap: 20px; }
+  .site-nav .nav-cv { border-color: var(--line); }
+  .menu-toggle { border-color: var(--line); }
+  .landing-page .site-header { position: relative; }
+  .landing-main { display: grid; align-items: center; }
+  .landing-hero { grid-template-columns: minmax(0, 1fr) 306px; gap: 80px; padding-block: 46px; }
+  .landing-hero .hero-copy { order: 0; }
+  .landing-hero .eyebrow { margin-bottom: 21px; letter-spacing: .08em; }
+  .landing-hero h1 { font-size: clamp(2.9rem, 5.2vw, 4.35rem); margin-bottom: 19px; line-height: 1.06; }
+  .landing-hero .hero-role { margin-bottom: 24px; font-size: 1.1875rem; line-height: 1.5; }
+  .landing-hero .hero-role a { text-decoration: none; }
+  .landing-hero .hero-role a:hover { text-decoration: underline; }
+  .landing-hero .hero-intro { max-width: 630px; margin-bottom: 22px; font-size: 1.1875rem; line-height: 1.7; }
+  .landing-hero .hero-advisor { font-size: .9375rem; line-height: 1.7; }
+  .landing-hero .degree-date { white-space: nowrap; }
+  .landing-hero .actions { gap: 12px; margin-top: 29px; }
+  .landing-hero .button { min-height: 48px; padding-inline: 23px; border-radius: 2px; }
+  .button-outline { color: var(--ink); background: #fff; border-color: #adb1b6; }
+  .button-outline:hover { color: var(--navy); background: var(--tint); border-color: var(--navy); }
+  .button-outline .link-note { color: inherit; }
+  .landing-hero .hero-portrait { width: 306px; padding: 0; }
+  .portrait-frame { position: relative; padding: 0 0 12px 12px; }
+  .portrait-frame::before { content: ""; position: absolute; inset: 13px 13px 0 0; background: var(--navy); }
+  .landing-hero .hero-portrait img { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid #dfe1e4; border-radius: 2px; }
+  .landing-hero .portrait-caption { margin-top: 18px; padding: 0 0 0 12px; border: 0; font-size: .875rem; line-height: 1.55; }
+  .landing-page .site-footer { padding-bottom: 21px; }
+  .landing-page .footer-inner { padding-top: 17px; }
+}
+@media screen and (min-width: 1001px) and (max-width: 1120px) {
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: .9rem; }
+}
+@media screen and (max-width: 1000px) {
+  .landing-hero { grid-template-columns: minmax(0, 1fr) 245px; gap: 45px; padding-block: 38px; }
+  .landing-hero .hero-portrait { width: 245px; }
+  .landing-hero h1 { font-size: clamp(2.5rem, 5.6vw, 3.5rem); }
+  .landing-hero .hero-intro { font-size: 1.125rem; }
+  .landing-hero .advisor-separator { display: none; }
+  .landing-hero .degree-date { display: block; }
+  .site-nav { gap: 6px 24px; }
+}
+@media screen and (max-width: 760px) {
+  .landing-hero { grid-template-columns: minmax(0, 1fr) 185px; gap: 28px; padding-block: 32px; }
+  .landing-hero .hero-portrait { width: 185px; }
+  .landing-hero .eyebrow { margin-bottom: 16px; letter-spacing: .04em; }
+  .landing-hero .hero-role { font-size: 1.0625rem; margin-bottom: 20px; }
+  .landing-hero .hero-intro { font-size: 1.0625rem; }
+  .landing-hero .actions { margin-top: 24px; }
+  .landing-hero .button { padding-inline: 18px; }
+}
+@media screen and (max-width: 550px) {
+  .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 26px 32px; }
+  .landing-hero .hero-portrait { grid-row: 1; width: 108px; }
+  .landing-hero .portrait-frame { padding: 0 0 7px 7px; }
+  .landing-hero .portrait-frame::before { inset: 8px 8px 0 0; }
+  .landing-hero .portrait-caption { display: none; }
+  .landing-hero .hero-copy { grid-row: 2; }
+  .landing-hero h1 { font-size: clamp(2.5rem, 10.4vw, 3.5rem); margin-bottom: 14px; }
+  .landing-hero .eyebrow { margin-bottom: 13px; font-size: .875rem; }
+  .landing-hero .hero-role { margin-bottom: 18px; }
+  .landing-hero .hero-intro { margin-bottom: 16px; line-height: 1.6; }
+  .landing-hero .hero-advisor { font-size: .9375rem; }
+  .landing-hero .actions { margin-top: 22px; }
+  .landing-page .footer-inner { gap: 6px 15px; }
+}

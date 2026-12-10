@@ -63,7 +63,19 @@
 
   // Keep incoming links from the former one-page site useful.
   if (location.pathname === '/' || location.pathname.endsWith('/index.html')) {
-    var previousSections = {'#research': 'research.html#research', '#teaching': 'teaching.html#teaching', '#publications': 'publications.html#publications', '#highlights': 'publications.html#publications', '#talks': 'publications.html#talks'};
+    var previousSections = {
+      '#research': 'research.html#research',
+      '#research-overview': 'research.html',
+      '#teaching': 'teaching.html#teaching',
+      '#publications': 'publications.html#publications',
+      '#highlights': 'publications.html#publications',
+      '#talks': 'publications.html#talks',
+      '#background': 'about.html#background',
+      '#education': 'about.html#education',
+      '#computing': 'about.html#computing',
+      '#recognition': 'about.html#recognition',
+      '#contact': 'contact.html'
+    };
     if (previousSections[location.hash]) location.replace(previousSections[location.hash]);
   }
 }());

@@ -81,58 +81,28 @@
   </header>
   <main id="main">
     <div class="wrap">
-      <div class="page-intro">
+      <div class="page-intro" id="spatial-and-time">
         <p class="eyebrow">Numerical analysis &amp; scientific computing</p>
         <h1>Research</h1>
-        <p>I study how spatial discretization and time integration together affect the accuracy, stability, and computational cost of numerical methods for time-dependent partial differential equations.</p>
+        <p>My research focuses on numerical methods for time-dependent partial differential equations, particularly discontinuous Galerkin (DG) spatial discretizations and time integration. A central question in my doctoral work is how much flexibility is available in the design of fully discrete schemes without sacrificing stability or accuracy. I use Fourier analysis, energy estimates, and numerical experiments to study this question.</p>
         <nav class="page-index" aria-label="Research page sections">
-          <a href="#spatial-and-time">Method overview</a>
-          <a href="#published-example">Published example</a>
-          <a href="#research">Current projects</a>
+          <a href="#published-example">Filtered RKDG</a>
+          <a href="#stage-dependent">Stage-dependent RKDG</a>
+          <a href="#etd">Exponential time integration</a>
+          <a href="#research">Ongoing directions</a>
           <a href="files/Benjamin_Atawiah_Research_Statement.pdf">Research statement <span class="link-note">(PDF)</span></a>
         </nav>
       </div>
-      <section class="section page-section method-section" id="spatial-and-time" aria-labelledby="method-title">
-        <div class="section-head">
-          <p class="eyebrow">Method overview</p>
-          <div>
-            <h2 id="method-title">Spatial discretization and time integration</h2>
-            <p class="section-intro">A fully discrete method combines an approximation in space with an algorithm for advancing in time.</p>
-          </div>
-        </div>
-        <div class="method-explanation">
-          <div>
-            <h3>Representing the solution in space</h3>
-            <p>Discontinuous Galerkin (DG) methods use a separate polynomial approximation in each mesh cell. Neighboring polynomials may have different values at a shared interface; numerical fluxes couple the cells.</p>
-          </div>
-          <div>
-            <h3>Advancing the solution in time</h3>
-            <p>Runge–Kutta and exponential time integrators advance the resulting equations. Their interaction with the spatial discretization determines fully discrete stability restrictions, accuracy, and computational work.</p>
-          </div>
-        </div>
-        <figure class="method-figure">
-          <picture>
-            <source media="(max-width: 600px)" srcset="assets/dg-spatial-approximation-mobile.svg">
-            <img src="assets/dg-spatial-approximation.svg" width="780" height="256" loading="lazy" alt="A smooth periodic curve and four separate linear projections, with different one-sided values at cell interfaces.">
-          </picture>
-          <figcaption><strong>Illustrative spatial approximation.</strong> The dashed curve is sin(2πx + π/7); the crimson segments are its cellwise L<sup>2</sup> projection onto linear polynomials on four uniform cells of [0, 1]. This illustration shows the spatial approximation before any time-integration step.</figcaption>
-        </figure>
-      </section>
       <section class="section" id="published-example" aria-labelledby="example-title">
         <div class="section-head">
-          <p class="eyebrow">Published research</p>
-          <div>
-            <h2 id="example-title">Filtering and the allowable time step</h2>
-            <p class="section-intro">In joint work with Zheng Sun, I studied how filtering changes stability restrictions and accuracy for second-order Runge–Kutta DG methods.</p>
-          </div>
+          <p class="eyebrow">Published · 2026</p>
+          <h2 id="example-title">Filtering and stability of RKDG methods</h2>
         </div>
         <div class="research-example">
           <div class="example-explanation">
-            <h3>A comparison from the published paper</h3>
-            <p>For the compact filtered scheme in this example, the reported maximum CFL number increases from <strong>0.33</strong> without slope filtering to <strong>1.00</strong> at a filter coefficient of <strong>1/3</strong>.</p>
-            <p>For unit transport speed, the CFL number is the time step divided by the cell width. A larger allowable CFL therefore permits a larger time step on the same mesh.</p>
-            <p>The comparison concerns periodic, constant-speed linear advection with piecewise linear DG elements, upwind fluxes, and explicit midpoint time integration. The paper also examines which filtering choices preserve accuracy and how variable transport speeds affect convergence.</p>
-            <a class="text-link" href="https://doi.org/10.1007/s10915-026-03437-y">Read the published paper</a>
+            <p>In joint work with Zheng Sun, I investigated how filtering polynomial modes at Runge–Kutta stages affects the stability and accuracy of second-order RKDG methods. Our Fourier analysis identifies the relationship between the filter parameters and the allowable time step.</p>
+            <p>For the compact filtered scheme with piecewise linear elements, upwind fluxes, and explicit midpoint time integration applied to periodic constant-speed advection, the reported maximum CFL number increases from <strong>0.33</strong> in the unfiltered case to <strong>1.00</strong> at a slope-filter coefficient of <strong>1/3</strong>. The larger stability limit permits a larger time step for this test problem; it is not a measured speedup.</p>
+            <p><a class="text-link" href="https://doi.org/10.1007/s10915-026-03437-y">Atawiah and Sun, <em>Journal of Scientific Computing</em> 109, Article 34 (2026)</a></p>
           </div>
           <div class="example-evidence">
             <figure class="result-figure">
@@ -140,7 +110,7 @@
                 <source media="(max-width: 600px)" srcset="assets/filtered_rkdg_cfl_mobile.svg">
                 <img src="assets/filtered_rkdg_cfl.svg" width="840" height="465" loading="lazy" alt="For the compact filtered RKDG method, the published maximum CFL is 0.33 at filter coefficient 1 and 1.00 at 1/3 and the smaller tabulated coefficients.">
               </picture>
-              <figcaption>Values replotted from Table 1 of <a href="https://doi.org/10.1007/s10915-026-03437-y">Atawiah and Sun (2026)</a>, at the reported two-decimal precision. The criterion bounds the amplification matrix’s spectral radius by one. The line connects the tabulated values; the comparison does not measure runtime.</figcaption>
+              <figcaption>Values replotted from Table 1 of <a href="https://doi.org/10.1007/s10915-026-03437-y">Atawiah and Sun (2026)</a>, at the reported two-decimal precision. The criterion bounds the amplification matrix’s spectral radius by one. The line connects the tabulated values.</figcaption>
             </figure>
             <details class="research-data">
               <summary>View the numerical values</summary>
@@ -168,51 +138,49 @@
           </div>
         </div>
       </section>
-      <section class="section" id="research" aria-labelledby="research-title">
+      <section class="section" id="stage-dependent" aria-labelledby="stage-title">
         <div class="section-head">
-          <p class="eyebrow">Ongoing work</p>
-          <div>
-            <h2 id="research-title">Current projects</h2>
-            <p class="section-intro">My analyses combine Fourier methods, energy estimates, projection techniques, and numerical experiments.</p>
-          </div>
+          <p class="eyebrow">Submitted · 2026</p>
+          <h2 id="stage-title">Optimal error estimates for stage-dependent RKDG methods</h2>
         </div>
         <div class="project-list">
           <article class="project-row">
-            <header>
-              <p class="project-status">Manuscript in preparation</p>
-              <h3>Exponential time differencing for dissipative PDEs</h3>
-            </header>
+            <header><h3>Reduced-degree inner stages</h3></header>
             <div class="project-description">
-              <p><strong>Question.</strong> How do exponential time integration and DG or local DG spatial discretization interact in advection equations with even-order dissipation?</p>
-              <p><strong>Approach.</strong> I investigate ETD Runge–Kutta methods that incorporate the dissipative component through matrix functions and treat transport explicitly. The analysis examines fully discrete stability and time-step restrictions.</p>
-            </div>
-          </article>
-          <article class="project-row">
-            <header>
-              <p class="project-status">Submitted · arXiv preprint (December 2026)</p>
-              <h3>Stage-dependent Runge–Kutta DG methods</h3>
-              <p class="project-collaboration">With Zheng Sun</p>
-            </header>
-            <div class="project-description">
-              <p><strong>Question.</strong> When can reduced-degree spatial operators at intermediate Runge–Kutta stages preserve the stability and accuracy of the complete method?</p>
-              <p><strong>Approach.</strong> We established optimal second-order L<sup>2</sup> error estimates for variable-coefficient linear advection and nonlinear scalar conservation laws, allowing finitely many isolated zeros of the characteristic speed. The analysis uses a stability estimate and a stage-matching reference approximation based on a flux-compatible spatial projection.</p>
-              <p><strong>Preprint.</strong> <a href="https://arxiv.org/abs/2612.37686">arXiv:2612.37686</a> · With Zheng Sun.</p>
-            </div>
-          </article>
-          <article class="project-row">
-            <header>
-              <p class="project-status">Work in progress</p>
-              <h3>Compact local DG discretizations</h3>
-            </header>
-            <div class="project-description">
-              <p><strong>Question.</strong> Can smaller spatial stencils reduce computational or communication costs while retaining the desired numerical properties?</p>
-              <p><strong>Approach.</strong> I investigate consistency, stability, and convergence for compact formulations of local discontinuous Galerkin methods.</p>
+              <p>With Zheng Sun, I studied a second-order stage-dependent RKDG scheme in which the inner-stage DG operator uses piecewise constants rather than piecewise linear polynomials. For smooth periodic solutions of one-dimensional variable-coefficient linear advection and nonlinear scalar conservation laws on quasi-uniform meshes, we proved an optimal <em>L</em><sup>2</sup> error bound of order <em>O</em>(h<sup>2</sup> + Δt<sup>2</sup>) under a sufficiently small hyperbolic CFL condition. The analysis permits finitely many isolated zeros of the characteristic speed, with or without a change of sign. The proof combines a stability estimate with a stage-matching reference approximation constructed from a flux-compatible projection.</p>
+              <p><a class="text-link" href="https://arxiv.org/abs/2612.37686">Atawiah and Sun, arXiv:2612.37686 (2026)</a> · <a href="https://arxiv.org/pdf/2612.37686">PDF</a></p>
             </div>
           </article>
         </div>
-        <div class="research-directions">
-          <h3>Further directions</h3>
-          <p>I plan to extend the filtered RKDG analysis to higher polynomial degrees and appropriate time integrators. Related interests include local time stepping, implicit–explicit methods, strong-stability-preserving time integration, and nonlinear stability analysis.</p>
+      </section>
+      <section class="section" id="etd" aria-labelledby="etd-title">
+        <div class="section-head">
+          <p class="eyebrow">Manuscript awaiting submission</p>
+          <h2 id="etd-title">Exponential time integration for dissipative PDEs</h2>
+        </div>
+        <div class="project-list">
+          <article class="project-row">
+            <header><h3>Stability and time-step restrictions</h3></header>
+            <div class="project-description">
+              <p>In my work on exponential Runge–Kutta methods for advection with even-order dissipation, the dissipative operator is incorporated through matrix functions while the advection operator is treated explicitly. I investigate how the competition between explicit transport and dissipation determines the stability of the time discretization, with particular attention to the behavior of low-frequency modes.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="research" aria-labelledby="research-title">
+        <div class="section-head">
+          <p class="eyebrow">Work in progress</p>
+          <h2 id="research-title">Ongoing directions</h2>
+        </div>
+        <div class="project-list">
+          <article class="project-row">
+            <header><h3>Higher-order methods and local time stepping</h3></header>
+            <div class="project-description"><p>I am extending the analysis of filtered and stage-dependent RKDG schemes to higher polynomial degrees and exploring local time stepping to address accuracy near sonic points.</p></div>
+          </article>
+          <article class="project-row">
+            <header><h3>Compact local DG discretizations</h3></header>
+            <div class="project-description"><p>I am studying the consistency and stability of local DG formulations with compact stencils, motivated by their potential to reduce intercell communication.</p></div>
+          </article>
         </div>
       </section>
     </div>

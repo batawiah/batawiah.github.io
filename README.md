@@ -11,7 +11,7 @@ numerical analysis and scientific computing.
 - `index.html`: compact front page with a portrait, introduction, and navigation.
 - `about.html`: education, appointments, computing skills, recognition, and service.
 - `research.html`: spatial/time-discretization overview, a published numerical example, current projects, and research-statement download.
-- `publications.html`: published article, citation, talks, and conferences.
+- `publications.html`: published article, submitted preprint, citations, talks, and conferences.
 - `teaching.html`: courses, teaching preparation, teaching approach, and public PDF/LaTeX samples.
 - `contact.html`: email, verified ORCID, departmental mailing address, and document links.
 - `assets/site.css`: responsive layout, typography, accessibility, and print styles.
